@@ -100,7 +100,7 @@ emits against the schema and **fails** if one does not resolve:
 ```
 $ python3 gen_configs.py
 ✓ every canonical field named in the configs exists in schema v1.0.0
-  366 fields, 16,908 mappings, 18 OEM families
+  366 fields, 16,908 mappings
 ```
 
 Regenerate after a schema release:
@@ -137,7 +137,7 @@ exactly why guessing does not work.
 ## Optional: connect the agent to live equipment
 
 The schema is useful on its own. If you also want an agent that can read real
-machines, Forge serves 32 tools over MCP:
+machines, Forge serves 43 tools over MCP:
 
 ```bash
 claude mcp add --scope user --transport http forge https://mcp.foundrynet.io/mcp \
@@ -166,4 +166,4 @@ in the generator's verification step — please open an issue.
 
 ---
 
-MIT · [foundrynet.io](https://foundrynet.io) · forge@foundrynet.io
+MIT · [foundrynet.io](https://foundrynet.io) · foundrynet@proton.me

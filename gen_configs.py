@@ -46,7 +46,7 @@ API = "https://forge.foundrynet.io"
 REPO = "https://github.com/FoundryNet/canonical-schema"
 SANDBOX = "ghcr.io/foundrynet/forge-sandbox"
 
-# The 32 tools production exposes, read off forge-mcp's @mcp.tool decorators.
+# The 43 tools production exposes, read off mcp.foundrynet.io tools/list (2026-12-22).
 TOOLS = [
     ("normalize_telemetry", "raw vendor telemetry -> canonical fields. The one you want first."),
     ("get_coverage", "what Forge can normalize, per OEM. Call before guessing a field name."),
@@ -80,6 +80,17 @@ TOOLS = [
     ("fire_sandbox", "test a trigger without real equipment."),
     ("get_agent_card", "this agent's identity card."),
     ("list_agents", "discover agents by capability."),
+    ("forge_list_machines", "machines registered on your account."),
+    ("forge_list_fields", "canonical fields with unit, type and physics bounds."),
+    ("forge_attest_readings", "seal readings whose canonical field you already know into one signed record."),
+    ("forge_get_records", "page through a machine's history rows, each with its proof reference."),
+    ("forge_get_proof", "fetch and re-verify one stored proof record by its nte_hash."),
+    ("forge_verify_chain", "re-verify a machine's whole record chain from stored bytes."),
+    ("forge_register_webhook", "register a signed webhook for matching events."),
+    ("set_alert", "persistent alert rule on a canonical field."),
+    ("list_alerts", "every active alert rule on the account."),
+    ("delete_alert", "remove an alert rule; past firings stay in alert_history."),
+    ("alert_history", "recent alert firings, newest first, in plain English."),
 ]
 
 # Two canonical names for one quantity is a real wart in the corpus. Mirrors
@@ -246,7 +257,7 @@ CLAUDE_MD = """\
 <!-- Generated from {repo} v{version}. Run gen_configs.py to regenerate. -->
 
 You have access to the Forge MCP server for industrial equipment data. Forge
-normalizes telemetry from {oems} OEM families across 14 protocols into one
+normalizes telemetry from 55 vendor packs across 20 verticals and 12 protocols into one
 canonical schema of {count} fields, built from {maps} curated vendor mappings.
 
 **Endpoint:** `{mcp}`
@@ -452,8 +463,7 @@ def main():
             print("   ", s)
         sys.exit(1)
     print(f"✓ every canonical field named in the configs exists in schema v{d['version']}")
-    print(f"  {d['field_count']} fields, {d['mapping_count']:,} mappings, "
-          f"{len(d['oem_families'])} OEM families")
+    print(f"  {d['field_count']} fields, {d['mapping_count']:,} mappings")
 
 
 if __name__ == "__main__":
