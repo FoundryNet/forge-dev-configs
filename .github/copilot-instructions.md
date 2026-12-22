@@ -3,7 +3,7 @@
 <!-- Generated from https://github.com/FoundryNet/canonical-schema v1.0.0. Run gen_configs.py to regenerate. -->
 
 You have access to the Forge MCP server for industrial equipment data. Forge
-normalizes telemetry from 18 OEM families across 14 protocols into one
+normalizes telemetry from 55 vendor packs across 20 verticals and 12 protocols into one
 canonical schema of 366 fields, built from 16,908 curated vendor mappings.
 
 **Endpoint:** `https://mcp.foundrynet.io/mcp`
@@ -82,6 +82,17 @@ is billing, not permissions — the two are not interchangeable.
 - `fire_sandbox` — test a trigger without real equipment.
 - `get_agent_card` — this agent's identity card.
 - `list_agents` — discover agents by capability.
+- `forge_list_machines` — machines registered on your account.
+- `forge_list_fields` — canonical fields with unit, type and physics bounds.
+- `forge_attest_readings` — seal readings whose canonical field you already know into one signed record.
+- `forge_get_records` — page through a machine's history rows, each with its proof reference.
+- `forge_get_proof` — fetch and re-verify one stored proof record by its nte_hash.
+- `forge_verify_chain` — re-verify a machine's whole record chain from stored bytes.
+- `forge_register_webhook` — register a signed webhook for matching events.
+- `set_alert` — persistent alert rule on a canonical field.
+- `list_alerts` — every active alert rule on the account.
+- `delete_alert` — remove an alert rule; past firings stay in alert_history.
+- `alert_history` — recent alert firings, newest first, in plain English.
 
 ## Worked example
 
